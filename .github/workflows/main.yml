@@ -1,0 +1,24 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    name: Build and Verify
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project
+        run: echo "TaskFlow project downloaded successfully"
+
+      - name: Verify Files
+        run: ls -la
+
+      - name: Pipeline Success
+        run: echo "CI Pipeline executed successfully!"
