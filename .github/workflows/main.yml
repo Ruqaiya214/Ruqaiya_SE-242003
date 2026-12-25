@@ -1,4 +1,5 @@
-name: CI/CD Pipeline
+
+name: My First CI Pipeline
 
 on:
   push:
@@ -7,18 +8,20 @@ on:
 
 jobs:
   build:
-    name: Build and Verify
+    name: Build and Test
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Check Project
-        run: echo "TaskFlow project downloaded successfully"
+      - name: Check Repository
+        run: echo "Code downloaded successfully"
 
-      - name: Verify Files
-        run: ls -la
+      - name: Run Pipeline
+        run: echo "Pipeline executed successfully"
 
-      - name: Pipeline Success
-        run: echo "CI Pipeline executed successfully!"
+      - name: Verify Project
+        run: |
+          echo "Project verification completed"
+          ls -la
